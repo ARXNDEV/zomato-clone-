@@ -1,0 +1,83 @@
+.header {
+    height: 38vw;
+    margin: 30px auto;
+    background: url('/header_img.png') no-repeat;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+}
+
+.header::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(15, 17, 26, 0.95) 0%, rgba(15, 17, 26, 0.6) 40%, transparent 100%);
+    z-index: 1;
+}
+
+.header-contents {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.8vw;
+    max-width: 55%;
+    bottom: 20%;
+    left: 6vw;
+    z-index: 2;
+    animation: fadeIn 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.header-contents h2 {
+    font-weight: 700;
+    color: white;
+    font-size: max(4.5vw, 32px);
+    line-height: 1.15;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.6);
+    letter-spacing: -1px;
+}
+
+.header-contents p {
+    color: var(--text-muted);
+    font-size: clamp(14px, 1.2vw, 18px);
+    line-height: 1.6;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.8);
+    font-weight: 300;
+}
+
+.header-contents button {
+    border: none;
+    color: white;
+    font-weight: 600;
+    padding: 1vw 2.5vw;
+    background: linear-gradient(135deg, var(--primary-color), #ff6b6b);
+    font-size: max(1vw, 15px);
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 10px 20px var(--primary-glow);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.header-contents button:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 15px 30px rgba(255, 77, 77, 0.6);
+    background: linear-gradient(135deg, #ff6b6b, var(--primary-color));
+}
+
+@media (max-width:1050px) {
+    .header-contents { max-width: 65%; }
+}
+
+@media (max-width:750px) {
+    .header-contents { max-width: 85%; }
+    .header::after {
+        background: linear-gradient(0deg, rgba(15, 17, 26, 0.9) 0%, rgba(15, 17, 26, 0.4) 100%);
+    }
+    .header-contents p { display: none; }
+    .header-contents button { padding: 3vw 6vw; }
+}
